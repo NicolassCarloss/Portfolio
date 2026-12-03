@@ -23,7 +23,7 @@
 @media(max-height:570px){.desktop-shortcuts{grid-template-rows:repeat(3,81px);grid-auto-flow:column}.desktop-shortcut{height:80px}.window{min-height:190px}.start-menu{max-height:calc(100vh - 46px);overflow:auto}}
 @media(prefers-reduced-motion:reduce){*,*:before,*:after{animation-duration:.01ms!important;transition-duration:.01ms!important;scroll-behavior:auto!important}}
 
-/* Spotify decorativo: aplicación de escritorio con dos vistas, sin audio. */
+/* Spotify decorativo: aplicación de escritorio con dos vistas, sin audio */
 .spotify-shell{display:flex;flex:1;min-height:0;min-width:0;width:100%;background:#f5f7f1;color:#28342b;font-family:var(--sysfont)}
 .spotify-sidebar{width:176px;flex:none;display:flex;flex-direction:column;gap:6px;padding:17px 11px 12px;background:linear-gradient(180deg,#e9f3e7,#d9e9d4);border-right:1px solid #afc6aa}
 .spotify-heading{display:flex;align-items:center;gap:9px;padding:2px 5px 14px;border-bottom:1px solid #b5cbb3;margin-bottom:7px}
@@ -61,7 +61,7 @@
 @media(max-width:650px){.spotify-sidebar{width:116px;padding:11px 6px}.spotify-heading{gap:5px;flex-direction:column;align-items:flex-start;padding-bottom:8px}.spotify-heading .app-icon{width:29px;height:29px}.spotify-heading strong{font-size:15px}.spotify-heading small{font-size:9px}.spotify-nav{gap:5px;padding:10px 5px;font-size:11px}.spotify-nav .app-icon{width:19px;height:19px}.spotify-sidebar-foot{font-size:9px}.spotify-main-head{padding:14px 12px;min-height:72px}.spotify-main-head h2{font-size:16px}.spotify-collection{padding:17px 12px}.spotify-count{font-size:9px;padding:5px}.spotify-song{grid-template-columns:18px minmax(0,1fr);gap:8px}.spotify-song .spotify-item-meta{grid-column:2;line-height:1.35}}
 @media(max-width:380px){.spotify-sidebar{width:98px}.spotify-nav{font-size:10px}.spotify-nav span:last-child{display:none}.spotify-heading strong{font-size:13px}.spotify-count{display:none}}
 
-/* Tres juegos de escritorio estilo Windows XP, sin dependencias externas. */
+/* Tres juegos de escritorio estilo Windows XP, sin dependencias externas */
 .game-window{display:flex;flex-direction:column;flex:1;min-height:0;min-width:0;overflow:auto;background:linear-gradient(#f5f3e8,#e7e5d6);color:#263247;padding:16px;gap:12px}
 .game-topline{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;font-size:12px}
 .game-topline strong{color:#17488f}.game-action{border:1px solid #7e98bc;background:linear-gradient(#fff,#e6eaf2);border-radius:3px;box-shadow:inset 0 1px #fff;color:#163d75;padding:6px 12px;font-weight:bold;min-height:30px}
@@ -145,8 +145,8 @@
 <script>
 'use strict';
 /* =====================================
-   EDITA AQUÍ TU INFORMACIÓN PERSONAL.
-   Los enlaces funcionan sin frameworks.
+   INFORMACIÓN PERSONAL
+   Los enlaces funcionan sin frameworks
    ===================================== */
 const PROFILE = {
   name:'Nicolas',
@@ -164,7 +164,7 @@ const PROFILE = {
       'I\'m currently looking for job opportunities where I can put my skills into practice, gain experience, and continue growing as a software engineer. I want to build my path toward cybersecurity through discipline, continuous learning, and a willingness to contribute to a team.']
   }
 };
-const SKILLS=['HTML','CSS','JavaScript','SQL','Python','Rust','Bash','Linux','Azure','Docker','VS Code'];
+const SKILLS=['HTML','CSS','JavaScript','SQL','Python','Rust','Bash','Linux','Git','Docker','VS Code'];
 const SETUP=[['os','Windows 11 / Linux Fedora Workstation'],['motherboard','ASRock A520-HDV'],['cpu','AMD Ryzen 5 PRO 4650G'],['ram','16 GB DDR4'],['gpu','AMD Radeon RX 6600'],['storage','M.2 SSD 512 GB']];
 const CONTACTS=[
   {key:'email',value:'nicolascarlosruiz78@gmail.com',type:'copy'},
@@ -174,14 +174,13 @@ const CONTACTS=[
   {key:'twitter',value:'https://x.com/Nicolass_Carlos',type:'link'},
   {key:'instagram',value:'https://www.instagram.com/nicolass_carloss/',type:'link'}
 ];
-// Los proyectos están vacíos por el momento. Ejemplo para después:
+// Los proyectos están vacíos por el momento
 // {name:'Nombre del proyecto',description:{es:'Descripción',en:'Description'},url:'https://github.com/...',tech:['Python']}
 const PROJECTS=[];
 // COLECCIONES DE SPOTIFY (DECORATIVAS, SIN REPRODUCTOR)
-// Colección personal de música; listas en orden mezclado y editables.
-// Álbum: { title: "Nombre", artist: "Artista" } (año opcional).
-// Juegos favoritos representados como archivos .exe dentro de Mi PC > Juegos.
-// Son accesos de muestra: no se descargan ni ejecutan videojuegos reales.
+// Colección personal de música; listas en orden mezclado y editables
+// Álbum: { title: "Nombre", artist: "Artista" } (año opcional)
+// Juegos favoritos representados como archivos .exe dentro de Mi PC > Juegos
 const FAVORITE_GAMES = [
   'Minecraft',
   'GTA V',
@@ -265,7 +264,6 @@ const WINDOWS=new Map();let zOrder=100;let activeId=null;let spawnIndex=0;let to
 /* ======================= JUEGOS XP =======================
    Buscaminas con primera casilla segura, banderas y flood-fill.
    Tres en raya y Ajedrez: cuatro niveles contra el equipo.
-   Todas las partidas son locales; no hay servicios ni audio.
    ========================================================= */
 const GAME_KEYS=['mines','tictactoe','chess'];
 function gameName(key){return tr(key==='mines'?'minesTitle':key==='tictactoe'?'tttTitle':'chessTitle');}
@@ -282,7 +280,7 @@ const TTT_LINES=[[0,1,2],[3,4,5],[6,7,8],[0,3,6],[1,4,7],[2,5,8],[0,4,8],[2,4,6]
 function tttStatus(board){for(const line of TTT_LINES){const [a,b,c]=line;if(board[a]&&board[a]===board[b]&&board[b]===board[c])return {win:board[a],line};}return board.every(Boolean)?{win:'draw',line:[]}:{win:'',line:[]};}
 function tttMinimax(board,isCpu,depth,alpha=-99,beta=99){const check=tttStatus(board);if(check.win==='O')return 10+depth;if(check.win==='X')return -10-depth;if(check.win==='draw'||depth===0)return 0;let best=isCpu?-99:99;for(let i=0;i<9;i++){if(board[i])continue;board[i]=isCpu?'O':'X';const score=tttMinimax(board,!isCpu,depth-1,alpha,beta);board[i]='';best=isCpu?Math.max(best,score):Math.min(best,score);if(isCpu)alpha=Math.max(alpha,best);else beta=Math.min(beta,best);if(beta<=alpha)break;}return best;}
 function tttChoose(s){const free=s.board.map((v,i)=>v?-1:i).filter(i=>i>=0);const random=()=>free[Math.floor(Math.random()*free.length)];if(s.level===1)return random();const findWin=side=>free.find(i=>{const b=s.board.slice();b[i]=side;return tttStatus(b).win===side;});if(s.level===2){return findWin('O')??findWin('X')??(s.board[4]===''&&Math.random()<.75?4:random());}const depth=s.level>=4?9:3;let best=-100,moves=[];for(const i of free){s.board[i]='O';const score=tttMinimax(s.board,false,depth-1);s.board[i]='';if(score>best){best=score;moves=[i];}else if(score===best)moves.push(i);}return moves[Math.floor(Math.random()*moves.length)];}
-/* Motor de ajedrez legal 0x88: jaque, enroque, paso, promociones, tablas. */
+/* Motor de ajedrez legal 0x88: jaque, enroque, paso, promociones, tablas */
 const XPChess=(()=>{
 const dirs={n:[-33,-31,-18,-14,14,18,31,33],b:[-17,-15,15,17],r:[-16,-1,1,16],k:[-17,-16,-15,-1,1,15,16,17]};
 const on=i=>i>=0&&i<128&&!(i&0x88),side=p=>p==='.'?0:p===p.toUpperCase()?1:-1;
